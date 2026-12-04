@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoPulse — A greener world together</title>
+<meta name="description" content="Report environmental issues, join local volunteers and eco events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="netbanner" id="netBanner" role="status" data-i18n="netSlow">Connecting to the server…</div>
+<header class="topbar">
+<a class="brand" href="#"><span class="brandmark">✦</span> EcoPulse</a>
+<nav><a href="#map" data-i18n="navMap">Map</a><a href="#reports" data-i18n="navReports">Reports</a><a href="#events" data-i18n="navEvents">Events</a><a href="#volunteer" data-i18n="navVolunteer">Volunteers</a><a href="#admin" id="navAdmin" class="hidden" data-i18n="navAdmin">Admin</a></nav>
+<div class="righthead"><select id="language" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="kk">ҚАЗ</option></select><span id="authBox" class="authbox"></span><button class="smallbtn" id="locBtn">◎ <span data-i18n="myLocation">My location</span></button></div>
+</header>
+<main>
+<section class="hero"><div class="hero-content">
+<span class="eyebrow" data-i18n="eyebrow">LOCAL ACTION. GLOBAL IMPACT.</span>
+<h1 data-i18n="heroTitle">Small actions.<br><em>Cleaner planet.</em></h1>
+<p data-i18n="heroText">Report environmental issues, meet local volunteers and make your community a better place to live.</p>
+<div class="actions"><a class="primary" href="#report" data-i18n="reportBtn">Report an issue →</a><a class="secondary" href="#volunteer" data-i18n="joinBtn">Join as a volunteer</a></div>
+<div class="hero-note">🌿 <span data-i18n="heroNote">Your neighbourhood is the starting point.</span></div>
+</div><div class="hero-art"><div class="sun"></div><div class="hill hill1"></div><div class="hill hill2"></div><div class="tree">🌳</div><div class="hero-label">ONE PLANET<br><b>ONE COMMUNITY</b></div></div></section>
+
+<section class="stats"><article><b id="reportCount">–</b><span data-i18n="issues">Community reports</span></article><article><b id="resolvedCount">–</b><span data-i18n="resolvedLbl">Resolved issues</span></article><article><b id="volunteerCount">–</b><span data-i18n="volunteers">Registered volunteers</span></article><article><b id="eventCount">–</b><span data-i18n="events">Upcoming events</span></article></section>
+
+<div class="loaderror hidden" id="loadError"><span data-i18n="loadFailed">Could not load data from the server.</span> <span id="loadErrorDetail"></span> <button class="outline" id="retryBtn" data-i18n="retry">Retry</button></div>
+
+<section class="section" id="map"><div class="section-head"><div><span class="eyebrow" data-i18n="explore">EXPLORE YOUR AREA</span><h2 data-i18n="mapTitle">Environmental map</h2></div><div class="map-tools"><span id="locationStatus" data-i18n="defaultLocation">Showing Almaty and community activity</span><button class="outline" id="locBtn2" data-i18n="useLocation">Use my location</button></div></div><div id="mapView"></div><p class="map-hint"><span data-i18n="mapClickHint">Tip: click on the map to set the exact location of the issue.</span> <span data-i18n="mapHint">Map data © OpenStreetMap contributors.</span></p></section>
+
+<section class="columns">
+<div class="panel" id="report"><span class="eyebrow" data-i18n="takeAction">TAKE ACTION</span><h2 data-i18n="reportTitle">Report an environmental issue</h2><p class="muted" data-i18n="reportSub">Spotted litter, pollution or damaged green space? Let your community know.</p>
+<p class="authnote hidden" id="reportLoginNote"><span data-i18n="loginToReport">Log in to submit a report.</span> <button type="button" class="linkbtn" data-open-auth="login" data-i18n="login">Log in</button></p>
+<form id="reportForm"><label data-i18n="issueName">Issue title</label><input name="title" required minlength="3" maxlength="120" placeholder="e.g. Litter near the river"><label data-i18n="category">Category</label><select name="category" id="reportCategory"></select><label data-i18n="description">Description</label><textarea name="description" required minlength="5" maxlength="1000" placeholder="Describe what happened..."></textarea><div class="formrow"><div><label data-i18n="city">City</label><input name="city" id="reportCity" value="Almaty" required minlength="2"></div><div><label data-i18n="country">Country</label><input name="country" id="reportCountry" value="Kazakhstan" required minlength="2"></div></div><input type="hidden" name="lat" id="reportLat"><input type="hidden" name="lng" id="reportLng"><p class="muted small" id="reportCoords"></p><button class="primary full" type="submit" data-i18n="submitReport">Submit report</button><p class="formmsg" id="reportMsg"></p></form></div>
+
+<div class="panel volunteer-panel" id="volunteer"><span class="eyebrow" data-i18n="beTheChange">BE THE CHANGE</span><h2 data-i18n="volTitle">Join the volunteer community</h2><p class="muted" data-i18n="volSub">Connect with people who care.</p><div class="perks"><div>✓ <span data-i18n="perk1">Find activities in your city</span></div><div>✓ <span data-i18n="perk2">Meet people who care about nature</span></div><div>✓ <span data-i18n="perk3">Make your impact visible</span></div></div>
+<p class="authnote hidden" id="volLoginNote"><span data-i18n="loginToVolunteer">Log in to create your volunteer profile.</span> <button type="button" class="linkbtn" data-open-auth="signup" data-i18n="signup">Sign up</button></p>
+<div id="profileCard" class="profilecard hidden"></div>
+<form id="volunteerForm"><label data-i18n="fullName">Full name</label><input name="name" required minlength="2" maxlength="80" placeholder="Your name"><div class="formrow"><div><label data-i18n="city">City</label><input name="city" required minlength="2" placeholder="Almaty"></div><div><label data-i18n="country">Country</label><input name="country" required minlength="2" placeholder="Kazakhstan"></div></div><label data-i18n="skills">Interests / skills (optional)</label><input name="skills" maxlength="300" placeholder="Planting, cleanup, design..."><button class="primary full" type="submit" data-i18n="register">Join EcoPulse →</button><p class="formmsg" id="volMsg"></p></form></div>
+</section>
+
+<section class="section" id="reports"><div class="section-head"><div><span class="eyebrow" data-i18n="reportsEyebrow">COMMUNITY REPORTS</span><h2 data-i18n="reportsTitle">Reported issues</h2></div>
+<form class="filters" id="reportFilters"><select name="status" id="fStatus"></select><select name="category" id="fCategory"></select><input name="q" id="fSearch" type="search" placeholder="Search…"><label class="check hidden" id="fMineWrap"><input type="checkbox" id="fMine"> <span data-i18n="onlyMine">Only mine</span></label></form></div>
+<div id="reportList" class="report-grid"></div></section>
+
+<section class="section" id="events"><div class="section-head"><div><span class="eyebrow" data-i18n="getTogether">GET TOGETHER</span><h2 data-i18n="eventsTitle">Upcoming eco events</h2></div><span class="muted" data-i18n="eventsSub">Start with one small step.</span></div>
+<details class="panel adminonly hidden" id="eventCreate"><summary data-i18n="newEvent">Create event</summary>
+<form id="eventForm"><div class="formrow"><div><label data-i18n="eventTitleLbl">Title</label><input name="title" required minlength="3" maxlength="120"></div><div><label data-i18n="eventDate">Date</label><input name="event_date" type="date" required></div></div><label data-i18n="description">Description</label><textarea name="description" required minlength="5" maxlength="1000"></textarea><div class="formrow three"><div><label data-i18n="city">City</label><input name="city" required minlength="2" value="Almaty"></div><div><label data-i18n="country">Country</label><input name="country" required minlength="2" value="Kazakhstan"></div><div><label data-i18n="capacity">Capacity</label><input name="capacity" type="number" min="1" max="500" value="20" required></div></div><button class="primary" type="submit" data-i18n="newEvent">Create event</button><p class="formmsg" id="eventMsg"></p></form></details>
+<div id="eventGrid" class="event-grid"></div></section>
+
+<section class="section hidden" id="admin"><div class="section-head"><div><span class="eyebrow" data-i18n="adminEyebrow">ADMINISTRATION</span><h2 data-i18n="adminTitle">Users and roles</h2></div></div><div class="tablewrap"><table class="datatable"><thead><tr><th>#</th><th data-i18n="colUser">User</th><th data-i18n="colEmail">Email</th><th data-i18n="colRole">Role</th><th data-i18n="colJoined">Joined</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+
+<section class="bottom-cta" id="about"><div><span class="eyebrow" data-i18n="ourMission">OUR MISSION</span><h2 data-i18n="missionTitle">A healthier planet starts with connected communities.</h2><p data-i18n="missionText">EcoPulse helps people turn concern into action.</p></div><div class="cta-icon">🌱</div></section>
+</main>
+<footer><a class="brand footbrand" href="#"><span class="brandmark">✦</span> EcoPulse</a><span data-i18n="footer">Made for people who care about the planet.</span><a id="apiDocsLink" href="/docs" target="_blank" rel="noopener">Developer API ↗</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="authDialog"><form id="authForm" novalidate>
+<h3 id="authTitle"></h3>
+<div id="authEmailRow"><label data-i18n="emailLbl">Email</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<label id="authUserLbl"></label><input name="username" required autocomplete="username" minlength="3">
+<label data-i18n="passwordLbl">Password</label><input name="password" type="password" required autocomplete="current-password" minlength="8">
+<small class="muted" id="authHint"></small>
+<button class="primary full" type="submit" id="authSubmit"></button>
+<p class="formmsg" id="authMsg"></p>
+<div class="authlinks"><button type="button" class="linkbtn" id="authSwitch"></button><button type="button" class="linkbtn" id="authClose" data-i18n="close">Close</button></div>
+</form></dialog>
+
+<!-- Әмбебап модаль терезе (өзгерту / тағайындау / қатысушылар) -->
+<dialog id="modal"><form id="modalForm" novalidate><h3 id="modalTitle"></h3><div id="modalBody"></div><p class="formmsg" id="modalMsg"></p><div class="modalbtns"><button type="button" class="outline" id="modalCancel" data-i18n="cancel">Cancel</button><button type="submit" class="primary" id="modalOk" data-i18n="save">Save</button></div></form></dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body></html>
